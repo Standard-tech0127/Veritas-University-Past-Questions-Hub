@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Past Questions Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <img src="logo.png" alt="Veritas University Logo" class="logo">
+            <h1>Veritas University Past Questions Hub</h1>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="filter">
+                <select id="department">
+                    <option value="">Choose Department</option>
+                    <option value="Accounting">Accounting</option>
+                    <option value="Anatomy">Anatomy</option>
+                    <option value="Applied Mathematics">Applied Mathematics</option>
+                    <option value="Applied Microbiology">Applied Microbiology</option>
+                    <option value="Computer Engineering">Computer Engineering</option> 
+                    <option value="Electrical and Electronic Engineering">Electrical and Electronic Engineering</option>
+                    <option value="Banking and Finace">Banking and Finace</option>
+                    <option value="Biochemistry">Biochemistry</option>
+                    <option value="Biolody Education">Biolody Education</option>
+                    <option value="Botany">Botany</option>
+                    <option value="Business Administration">Business Administration</option>
+                    <option value="Business Education">Business Education</option>
+                    <option value="Chemistry Education">Chemistry Education</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Computer Science Education">Computer Science Education</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Economics Education">Economics Education</option>
+                    <option value="Educational Management">Educational Management</option>
+                    <option value="English and literary studies">English and literary studies</option>
+                    <option value="English Education">English Education</option>
+                    <option value="Entrepreneurial Studies">Entrepreneurial Studies</option>
+                    <option value="Guidiance And Counceling">Guidiance And Counceling"</option>
+                    <option value="History and International Relations">History and International Relations</option>
+                    <option value="Industrial Chemistry">Industrial Chemistry</option>
+                    <option value="Law">Law</option>
+                    <option value="Library And Information Science">Library And Information Science</option>
+                    <option value="Marketing And Advertising">Marketing And Advertising</option>
+                    <option value="Mass Communication">Mass Communication</option>
+                    <option value="Medical Laboratory Sciences">Medical Laboratory Sciences</option>
+                    <option value="Medcine and Surgery">Medcine and Surgery</option>
+                    <option value="Nursing">Nursing</option>
+                    <option value="Peace And Conflict Studies">Peace And Conflict Studies</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Philosophy">Philosophy</option>
+                    <option value="Physics Education">Physics Education</option>
+                    <option value="Physics with Electronics">Physics with Electronics"</option>
+                    <option value="Physiology">Physiology</option>
+                    <option value="Political Science and Diplomacy">Political Science and Diplomacy</option>
+                    <option value="Public Administration">Public Administration</option>
+                    <option value="Public and International Law">Public and International Law</option>
+                    <option value="Religious Education">Religious Education</option>
+                    <option value="Religious Studies">Religious Studies</option>
+                    <option value="Sacred Philosophy">Sacred Philosophy</option>
+                    <option value="Sacred Theology">Sacred Theology</option>
+                    <option value="Social Studies Education">Social Studies Education</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Theology">Theology</option>
+                    <option value="Zoology">Zoology</option>
+                    <option value=""></option>
+                    
+                </select>
+                <select id="level">
+                    <option value="">Choose Level</option>
+                    <option value="100L">100L</option>
+                    <option value="200L">200L</option>
+                    <option value="300L">300L</option>
+                    <option value="400L">400L</option>
+                    <option value="500L">500L</option>
+                </select>
+
+                <select id="year">
+                    <option value="">Choose Year</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+                <select id="course">
+                    <option value="">All Courses</option>
+                    <option value="MTH 102">MTH 102</option>
+                    <option value="CSC 201">CSC 201</option>
+                    <option value="PHY 101">PHY 101</option>
+                </select>
+            </div>
+            <div id="questions"></div>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            &copy; 2025 Veritas University Abuja. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+    // Sample data array
+    const questionsData = [
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'MTH 101',
+            file: 'https://files.fm/u/4aj6vtjhzv'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'STA 111',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN107',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'VUA-ETH 171',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 181',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 105',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 103',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 101',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'GST 111',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'PHY107',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'PHY 101',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'VUA-CMS 142 ',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 110',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 182',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 108',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 106',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 104',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'SEN 102',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'GST 112',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'PHY 108',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'PHY 102',
+            file: 'past/CSC201-2021.pdf'
+        },
+        {
+            department: 'Software Engineering',
+            level: '100L',
+            year: '2024',
+            course: 'MTH 102',
+            file: 'past/CSC201-2021.pdf'
+        },
+        
+
+        {
+            department: 'Software Engineering',
+            level: '200L',
+            year: '2024',
+            course: '',
+            file: ''
+        },
+        {
+            department: 'Software Engineering',
+            level: '300L',
+            year: '2024',
+            course: '',
+            file: ''
+        },
+        {
+            department: 'Software Engineering',
+            level: '400L',
+            year: '2024',
+            course: '',
+            file: ''
+        },
+        {
+            department: '',
+            level: '100L',
+            year: '2024',
+            course: '',
+            file: ''
+        },
+        {
+            department: '',
+            level: '100L',
+            year: '2024',
+            course: '',
+            file: ''
+        }
+    ];
+
+    // Courses by department and level
+    const coursesByDeptLevel = {
+        'Accounting': {
+            '100L': ['ACC 101', 'GST 101'],
+            '200L': ['ACC 201', 'ACC 202'],
+            '300L': ['ACC 301', 'ACC 302'],
+            '400L': ['ACC 401', 'ACC 402'],
+        },
+        'Anatomy': {
+            '100L': ['ANA 101', 'GST 101'],
+            '200L': ['ANA 201', 'ANA 202'],
+            '300L': ['ANA 301', 'ANA 302'],
+            '400L': ['ANA 401', 'ANA 402'],
+        },
+        'Applied Mathematics': {
+            '100L': ['MTH 101', 'GST 101'],
+            '200L': ['MTH 201', 'MTH 202'],
+            '300L': ['MTH 301', 'MTH 302'],
+            '400L': ['MTH 401', 'MTH 402'],
+        },
+        'Applied Microbiology': {
+            '100L': ['AMB 101', 'GST 101'],
+            '200L': ['AMB 201', 'AMB 202'],
+            '300L': ['AMB 301', 'AMB 302'],
+            '400L': ['AMB 401', 'AMB 402'],
+        },
+        'Computer Engineering': {
+            '100L': ['CPE 101', 'GST 101'],
+            '200L': ['CPE 201', 'CPE 202'],
+            '300L': ['CPE 301', 'CPE 302'],
+            '400L': ['CPE 401', 'CPE 402'],
+            '500L': ['CPE 501', 'CPE 502']
+        },
+        'Electrical and Electronic Engineering': {
+            '100L': ['EEE 101', 'GST 101'],
+            '200L': ['EEE 201', 'EEE 202'],
+            '300L': ['EEE 301', 'EEE 302'],
+            '400L': ['EEE 401', 'EEE 402'],
+            '500L': ['EEE 501', 'EEE 502']
+        },
+        'Banking and Finace': {
+            '100L': ['BNK 101', 'GST 101'],
+            '200L': ['BNK 201', 'BNK 202'],
+            '300L': ['BNK 301', 'BNK 302'],
+            '400L': ['BNK 401', 'BNK 402'],
+        },
+        'Biochemistry': {
+            '100L': ['BCH 101', 'GST 101'],
+            '200L': ['BCH 201', 'BCH 202'],
+            '300L': ['BCH 301', 'BCH 302'],
+            '400L': ['BCH 401', 'BCH 402'],
+        },
+        'Biolody Education': {
+            '100L': ['BIOE 101', 'GST 101'],
+            '200L': ['BIOE 201', 'BIOE 202'],
+            '300L': ['BIOE 301', 'BIOE 302'],
+            '400L': ['BIOE 401', 'BIOE 402'],
+        },
+        'Botany': {
+            '100L': ['BOT 101', 'GST 101'],
+            '200L': ['BOT 201', 'BOT 202'],
+            '300L': ['BOT 301', 'BOT 302'],
+            '400L': ['BOT 401', 'BOT 402'],
+        },
+        'Business Administration': {
+            '100L': ['BUS 101', 'GST 101'],
+            '200L': ['BUS 201', 'BUS 202'],
+            '300L': ['BUS 301', 'BUS 302'],
+            '400L': ['BUS 401', 'BUS 402'],
+        },
+        'Business Education': {
+            '100L': ['BUE 101', 'GST 101'],
+            '200L': ['BUE 201', 'BUE 202'],
+            '300L': ['BUE 301', 'BUE 302'],
+            '400L': ['BUE 401', 'BUE 402'],
+        },
+        'Chemistry Education': {
+            '100L': ['CHEE 101', 'GST 101'],
+            '200L': ['CHEE 201', 'CHEE 202'],
+            '300L': ['CHEE 301', 'CHEE 302'],
+            '400L': ['CHEE 401', 'CHEE 402'],
+        },
+        'Computer Science': {
+            '100L': ['CSC 101', 'GST 101'],
+            '200L': ['CSC 201', 'CSC 202'],
+            '300L': ['CSC 301', 'CSC 302'],
+            '400L': ['CSC 401', 'CSC 402'],
+        },
+        'Computer Science Education': {
+            '100L': ['CSCE 101', 'GST 101'],
+            '200L': ['CSCE 201', 'CSCE 202'],
+            '300L': ['CSCE 301', 'CSCE 302'],
+            '400L': ['CSCE 401', 'CSCE 402'],
+        },
+        'Economics': {
+            '100L': ['ECO 101', 'GST 101'],
+            '200L': ['ECO 201', 'ECO 202'],
+            '300L': ['ECO 301', 'ECO 302'],
+            '400L': ['ECO 401', 'ECO 402'],
+        },
+        'Economics Education': {
+            '100L': ['ECOE 101', 'GST 101'],
+            '200L': ['ECOE 201', 'ECOE 202'],
+            '300L': ['ECOE 301', 'ECOE 302'],
+            '400L': ['ECOE 401', 'ECOE 402'],
+        },
+        'Educational Management': {
+            '100L': ['EDM 101', 'GST 101'],
+            '200L': ['EDM 201', 'EDM 202'],
+            '300L': ['EDM 301', 'EDM 302'],
+            '400L': ['EDM 401', 'EDM 402'],
+        },
+        'English and literary studies': {
+            '100L': ['ENG 101', 'GST 101'],
+            '200L': ['ENG 201', 'ENG 202'],
+            '300L': ['ENG 301', 'ENG 302'],
+            '400L': ['ENG 401', 'ENG 402'],
+        },
+        'English Education': {
+            '100L': ['ENGE 101', 'GST 101'],
+            '200L': ['ENGE 201', 'ENGE 202'],
+            '300L': ['ENGE 301', 'ENGE 302'],
+            '400L': ['ENGE 401', 'ENGE 402'],
+        },
+        'Entrepreneurial Studies': {
+            '100L': ['ENT 101', 'GST 101'],
+            '200L': ['ENT 201', 'ENT 202'],
+            '300L': ['ENT 301', 'ENT 302'],
+            '400L': ['ENT 401', 'ENT 402'],
+        },
+        'Guidiance And Counceling': {
+            '100L': ['GAC 101', 'GST 101'],
+            '200L': ['GAC 201', 'GAC 202'],
+            '300L': ['GAC 301', 'GAC 302'],
+            '400L': ['GAC 401', 'GAC 402'],
+        },
+        'History and International Relations': {
+            '100L': ['HIR 101', 'GST 101'],
+            '200L': ['HIR 201', 'HIR 202'],
+            '300L': ['HIR 301', 'HIR 302'],
+            '400L': ['HIR 401', 'HIR 402'],
+        },
+        'Industrial Chemistry': {
+            '100L': ['ICH 101', 'GST 101'],
+            '200L': ['ICH 201', 'ICH 202'],
+            '300L': ['ICH 301', 'ICH 302'],
+            '400L': ['ICH 401', 'ICH 402'],
+        },
+        'Law': {
+            '100L': ['LAW 101', 'GST 101'],
+            '200L': ['LAW 201', 'LAW 202'],
+            '300L': ['LAW 301', 'LAW 302'],
+            '400L': ['LAW 401', 'LAW 402'],
+            '500L': ['LAW 501', 'LAW 502']
+        },
+        'Library And Information Science': {
+            '100L': ['LIS 101', 'GST 101'],
+            '200L': ['LIS 201', 'LIS 202'],
+            '300L': ['LIS 301', 'LIS 302'],
+            '400L': ['LIS 401', 'LIS 402'],
+        },
+        'Marketing And Advertising': {
+            '100L': ['MKT 101', 'GST 101'],
+            '200L': ['MKT 201', 'MKT 202'],
+            '300L': ['MKT 301', 'MKT 302'],
+            '400L': ['MKT 401', 'MKT 402'],
+        },
+        'Mass Communication': {
+            '100L': ['MCM 101', 'GST 101'],
+            '200L': ['MCM 201', 'MCM 202'],
+            '300L': ['MCM 301', 'MCM 302'],
+            '400L': ['MCM 401', 'MCM 402'],
+        },
+        'Medical Laboratory Sciences': {
+            '100L': ['MLS 101', 'GST 101'],
+            '200L': ['MLS 201', 'MLS 202'],
+            '300L': ['MLS 301', 'MLS 302'],
+            '400L': ['MLS 401', 'MLS 402'],
+        },
+        'Medcine and Surgery': {
+            '100L': ['MED 101', 'GST 101'],
+            '200L': ['MED 201', 'MED 202'],
+            '300L': ['MED 301', 'MED 302'],
+            '400L': ['MED 401', 'MED 402'],
+            '500L': ['MED 501', 'MED 502']
+        },
+        'Nursing': {
+            '100L': ['NUR 101', 'GST 101'],
+            '200L': ['NUR 201', 'NUR 202'],
+            '300L': ['NUR 301', 'NUR 302'],
+            '400L': ['NUR 401', 'NUR 402'],
+            '500L': ['NUR 501', 'NUR 502']
+        },
+        'Peace And Conflict Studies': {
+            '100L': ['PCS 101', 'GST 101'],
+            '200L': ['PCS 201', 'PCS 202'],
+            '300L': ['PCS 301', 'PCS 302'],
+            '400L': ['PCS 401', 'PCS 402'],
+        },
+        'Pharmacy': {
+            '100L': ['PHA 101', 'GST 101'],
+            '200L': ['PHA 201', 'PHA 202'],
+            '300L': ['PHA 301', 'PHA 302'],
+            '400L': ['PHA 401', 'PHA 402'],
+            '500L': ['PHA 501', 'PHA 502']
+        },
+        'Philosophy': {
+            '100L': ['PHL 101', 'GST 101'],
+            '200L': ['PHL 201', 'PHL 202'],
+            '300L': ['PHL 301', 'PHL 302'],
+            '400L': ['PHL 401', 'PHL 402'],
+        },
+        'Physics Education': {
+            '100L': ['PHYE 101', 'GST 101'],
+            '200L': ['PHYE 201', 'PHYE 202'],
+            '300L': ['PHYE 301', 'PHYE 302'],
+            '400L': ['PHYE 401', 'PHYE 402'],
+        },
+        'Physics with Electronics': {
+            '100L': ['PWE 101', 'GST 101'],
+            '200L': ['PWE 201', 'PWE 202'],
+            '300L': ['PWE 301', 'PWE 302'],
+            '400L': ['PWE 401', 'PWE 402'],
+        },
+        'Physiology': {
+            '100L': ['PHY 101', 'GST 101'],
+            '200L': ['PHY 201', 'PHY 202'],
+            '300L': ['PHY 301', 'PHY 302'],
+            '400L': ['PHY 401', 'PHY 402'],
+        },
+        'Political Science and Diplomacy': {
+            '100L': ['PSD 101', 'GST 101'],
+            '200L': ['PSD 201', 'PSD 202'],
+            '300L': ['PSD 301', 'PSD 302'],
+            '400L': ['PSD 401', 'PSD 402'],
+        },
+        'Public Administration': {
+            '100L': ['PAD 101', 'GST 101'],
+            '200L': ['PAD 201', 'PAD 202'],
+            '300L': ['PAD 301', 'PAD 302'],
+            '400L': ['PAD 401', 'PAD 402'],
+        },
+        'Public and International Law': {
+            '100L': ['PIL 101', 'GST 101'],
+            '200L': ['PIL 201', 'PIL 202'],
+            '300L': ['PIL 301', 'PIL 302'],
+            '400L': ['PIL 401', 'PIL 402'],
+        },
+        'Religious Education': {
+            '100L': ['RE 101', 'GST 101'],
+            '200L': ['RE 201', 'RE 202'],
+            '300L': ['RE 301', 'RE 302'],
+            '400L': ['RE 401', 'RE 402'],
+        },
+        'Religious Studies': {
+            '100L': ['RES 101', 'GST 101'],
+            '200L': ['RES 201', 'RES 202'],
+            '300L': ['RES 301', 'RES 302'],
+            '400L': ['RES 401', 'RES 402'],
+        },
+        'Sacred Philosophy': {
+            '100L': ['SCP 101', 'GST 101'],
+            '200L': ['SCP 201', 'SCP 202'],
+            '300L': ['SCP 301', 'SCP 302'],
+            '400L': ['SCP 401', 'SCP 402'],
+        },
+        'Sacred Theology': {
+            '100L': ['SCT 101', 'GST 101'],
+            '200L': ['SCT 201', 'SCT 202'],
+            '300L': ['SCT 301', 'SCT 302'],
+            '400L': ['SCT 401', 'SCT 402'],
+        },
+        'Social Studies Education': {
+            '100L': ['SSE 101', 'GST 101'],
+            '200L': ['SSE 201', 'SSE 202'],
+            '300L': ['SSE 301', 'SSE 302'],
+            '400L': ['SSE 401', 'SSE 402'],
+        },
+        'Software Engineering': {
+            '100L': ['MTH 101', 'GST 101', 'STA 111', 'SEN 107', 'SEN 181', 'SEN 105', 'SEN 101', 'GST 111', 'PHY 107', 'PHY 101', 'VUA-ETH 171', 'MTH 102', 'GST 112', 'SEN 106', 'SEN 182', 'SEN 108', 'SEN 102', 'PHY 108', 'PHY 102', 'VUA-CMS 142', 'SEN 104', 'SEN 110'],
+            '200L': ['SEN 201', 'SEN 202'],
+            '300L': ['SEN 301', 'SEN 302'],
+            '400L': ['SEN 401', 'SEN 402'],
+        },
+        'Theology': {
+            '100L': ['THE 101', 'GST 101'],
+            '200L': ['THE 201', 'THE 202'],
+            '300L': ['THE 301', 'THE 302'],
+            '400L': ['THE 401', 'THE 402'],
+        },
+        'Zoology': {
+            '100L': ['ZOO 101', 'GST 101'],
+            '200L': ['ZOO 201', 'ZOO 202'],
+            '300L': ['ZOO 301', 'ZOO 302'],
+            '400L': ['ZOO 401', 'ZOO 402'],
+        }
+    };
+
+    function updateCourses() {
+        const dept = document.getElementById('department').value;
+        const level = document.getElementById('level').value;
+        const courseSelect = document.getElementById('course');
+        courseSelect.innerHTML = '<option value="">All Courses</option>';
+        if (dept && level && coursesByDeptLevel[dept] && coursesByDeptLevel[dept][level]) {
+            coursesByDeptLevel[dept][level].forEach(course => {
+                const opt = document.createElement('option');
+                opt.value = course;
+                opt.textContent = course;
+                courseSelect.appendChild(opt);
+            });
+        }
+    }
+
+    function renderQuestions() {
+        const dept = document.getElementById('department').value;
+        const level = document.getElementById('level').value;
+        const year = document.getElementById('year').value;
+        const course = document.getElementById('course').value;
+        const container = document.getElementById('questions');
+        container.innerHTML = '';
+        const filtered = questionsData.filter(q =>
+            (!dept || q.department === dept) &&
+            (!level || q.level === level) &&
+            (!year || q.year === year) &&
+            (!course || q.course === course)
+        );
+        if (filtered.length === 0) {
+            container.innerHTML = '<p>No questions found.</p>';
+            return;
+        }
+        filtered.forEach(q => {
+            const div = document.createElement('div');
+            div.className = 'question';
+            div.innerHTML = `<h3>${q.course} (${q.year}, ${q.level})</h3>
+                <p><strong>Department:</strong> ${q.department}</p>
+                <a href="${q.file}" target="_blank">Download</a>`;
+            container.appendChild(div);
+        });
+    }
+
+    document.getElementById('department').addEventListener('change', () => {
+        updateCourses();
+        renderQuestions();
+    });
+    document.getElementById('level').addEventListener('change', () => {
+        updateCourses();
+        renderQuestions();
+    });
+    document.getElementById('year').addEventListener('change', renderQuestions);
+    document.getElementById('course').addEventListener('change', renderQuestions);
+
+    window.onload = () => {
+        updateCourses();
+        renderQuestions();
+    };
+    </script>
+</body>
+</html>
